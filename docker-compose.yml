@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:16
+    restart: always
+    environment:
+      - POSTGRES_USER: clinitech
+      - POSTGRES_PASSWORD: pss123
+      - POSTGRES_DB: clinitech_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  
+  backend:
+    build: ./backend
+    restart: always
+    volumes:
+      - ./backend/app
+    environment:
+      - DATABASE_URL=postgresql://clinictech:pss123@db:5432/clinictech_db
+      - TELEGRAM= #inserte token aquí
+    depends_on:
+      - db 
+    ports:
+      - "8000:8000"
+  
+  frontend:
+    build: ./frontend
+    restart: always
+    volumes:
+      - ./frontend/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+      
+volumes:
+  postgres_data:
