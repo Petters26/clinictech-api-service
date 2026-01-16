@@ -1,8 +1,7 @@
 <script setup>
 import { ref, onMounted } from "vue"
-import axios from "axios"
 import { toast } from "vue-sonner"
-
+import api from "@/client/api.js"
 import {
   Accessibility,
   Users,
@@ -27,8 +26,8 @@ const fetchData = async () => {
 
   try {
     const [patientsRes, doctorsRes] = await Promise.all([
-      axios.get("http://localhost:8000/api/v1/patients/"),
-      axios.get("http://localhost:8000/api/v1/doctors/"),
+      api.get("/api/v1/patients/"),
+      api.get("/api/v1/doctors/"),
     ])
 
     patientsCount.value = patientsRes.data.length
