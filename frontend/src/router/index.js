@@ -1,0 +1,26 @@
+import { createRouter, createWebHistory } from "vue-router"
+import HomeView from "@/views/HomeView.vue"
+
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
+  routes: [
+    {
+      path: "/",
+      name: "home",
+      component: HomeView,
+    },
+    {
+      path: "/admin",
+      component: () => import("../layouts/admin_dashboard_base.vue"),
+      children: [
+        {
+          path: "",
+          name: "ce-dashboard",
+          component: () => import("../views/ResumeView.vue"),
+        },
+      ],
+    },
+  ],
+})
+
+export default router
