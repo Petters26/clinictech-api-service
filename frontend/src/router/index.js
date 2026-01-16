@@ -10,6 +10,11 @@ const router = createRouter({
       component: HomeView,
     },
     {
+      path: "/login",
+      name: "login",
+      component: () => import("../views/LoginVIew.vue"),
+    },
+    {
       path: "/admin",
       component: () => import("../layouts/admin_dashboard_base.vue"),
       children: [
