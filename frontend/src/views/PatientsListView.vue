@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted } from "vue"
-import { Loader2 } from "lucide-vue-next"
+import { Loader2, Accessibility } from "lucide-vue-next"
+import { Button } from "@/components/ui/button"
 // import api from "@/client/api"
 
 /* =========================
@@ -76,11 +77,7 @@ onMounted(fetchPatients)
         Pacientes
       </h1>
 
-      <button
-        class="bg-primary text-white text-sm px-4 py-2 rounded-xl hover:opacity-90 transition"
-      >
-        + Nuevo paciente
-      </button>
+      <Button> <Accessibility /> Nuevo paciente </Button>
     </div>
 
     <!-- TABLE (DESKTOP) -->
