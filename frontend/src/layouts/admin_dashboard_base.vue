@@ -55,7 +55,7 @@ const isSidebarOpen = ref(false)
       <nav class="flex-1 p-4 space-y-1">
         <!-- Resumen -->
         <RouterLink
-          to="/ce/"
+          to="/admin/"
           class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100"
           active-class="bg-slate-100 text-slate-900 font-medium"
           @click="isSidebarOpen = false"

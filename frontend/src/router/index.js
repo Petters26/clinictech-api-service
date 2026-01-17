@@ -20,8 +20,13 @@ const router = createRouter({
       children: [
         {
           path: "",
-          name: "ce-dashboard",
+          name: "dashboard",
           component: () => import("../views/ResumeView.vue"),
+        },
+        {
+          path: "patients",
+          name: "patients",
+          component: () => import("../views/PatientsListView.vue"),
         },
       ],
     },
