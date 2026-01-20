@@ -2,7 +2,7 @@
 import { ref, onMounted } from "vue"
 import { Loader2, UserRoundPlus } from "lucide-vue-next"
 import { Button } from "@/components/ui/button"
-// import api from "@/client/api"
+import api from "@/client/api"
 
 /* =========================
    STATE
@@ -40,12 +40,11 @@ const fetchDoctors = async () => {
   loading.value = true
 
   // 🔧 Mock temporal
-  setTimeout(() => {
-    doctors.value = mockDoctors
-    loading.value = false
-  }, 600)
+  //setTimeout(() => {
+  //  doctors.value = mockDoctors
+  //  loading.value = false
+  //}, 600)
 
-  /*
   // 🔌 API REAL (cuando CORS esté listo)
   try {
     const res = await api.get("/api/v1/doctors/")
@@ -55,7 +54,6 @@ const fetchDoctors = async () => {
   } finally {
     loading.value = false
   }
-  */
 }
 
 onMounted(fetchDoctors)
@@ -70,7 +68,7 @@ onMounted(fetchDoctors)
         Doctores
       </h1>
 
-      <Button> <UserRoundPlus /> Nuevo doctor </Button>
+      <!-- <Button> <UserRoundPlus /> Nuevo doctor </Button> -->
     </div>
 
     <!-- TABLE (DESKTOP) -->
