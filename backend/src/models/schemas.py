@@ -1,6 +1,7 @@
 from pydantic import BaseModel, Field
 from datetime import datetime
 from typing import List, Optional
+from src.models.db_models import CitaEstado
 
 
 class DoctorBase(BaseModel):
@@ -51,3 +52,17 @@ class CitaResponse(BaseModel):
 class SolicitudCitaInput(BaseModel):
     telegram_user_id: str
     texto_paciente: str
+
+class CitaUpdateStatus(BaseModel):
+    estado: CitaEstado
+
+class UsuarioCreate(BaseModel):
+    username: str
+    password: str
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str
+
+class TokenData(BaseModel):
+    username: Optional[str] = None

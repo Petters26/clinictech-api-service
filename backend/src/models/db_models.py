@@ -44,3 +44,10 @@ class Cita(Base):
     motivo = Column(String, nullable=True)
     paciente = relationship("Paciente", back_populates="citas")
     medico = relationship("Medico", back_populates="citas")
+
+class Usuario(Base):
+    __tablename__ = 'usuarios'
+    id = Column(Integer, primary_key=True, index=True)
+    username = Column(String, unique=True, index=True, nullable=False)
+    password_hash = Column(String, nullable=False)
+    rol = Column(String, default="admin")
