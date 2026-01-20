@@ -3,7 +3,8 @@ import logging
 import os
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
-
+from fastapi.middleware.cors import CORSMiddleware
+from src.api.auth_routes import router as auth_router
 from src.api.admin_routes import router as admin_router 
 from src.api.doctor_routes import router as doctor_router
 from src.api.paciente_routes import router as paciente_router
@@ -35,10 +36,25 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan, title="Clinictech Agendamiento API")
 
+origins = [
+    "http://localhost:5173",    
+    "http://127.0.0.1:5173",    
+    "http://0.0.0.0:5173"       
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 app.include_router(admin_router, prefix="/api/v1/admin", tags=["Admin"]) 
 app.include_router(doctor_router, prefix="/api/v1/doctors", tags=["Doctors"])
 app.include_router(paciente_router, prefix="/api/v1/patients", tags=["Patients"])
 app.include_router(cita_router, prefix="/api/v1/appointments", tags=["Appointments"])
+app.include_router(auth_router,XHprefix="/api/v1/auth", tags=["Auth"])
 
 def run_telegram_bot():
     token = os.getenv("TELEGRAM_TOKEN") 

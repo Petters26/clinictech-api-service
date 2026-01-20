@@ -69,3 +69,9 @@ class CitaService:
 
     def obtener_historial_paciente(self, paciente_id: int):
         return self.repository.get_by_paciente(paciente_id)
+    
+    def cambiar_estado(self, cita_id: int, nuevo_estado: CitaEstado) -> CitaResponse:
+        cita_actualizada = self.repository.update_status(cita_id, nuevo_estado)
+        if not cita_actualizada:
+            raise ValueError(f"No se encontró ninguna cita con el ID {cita_id}")
+        return CitaResponse.model_validate(cita_actualizada)

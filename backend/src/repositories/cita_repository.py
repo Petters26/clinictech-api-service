@@ -44,3 +44,11 @@ class CitaRepository:
 
     def get_by_paciente(self, paciente_id: int):
         return self.db.query(Cita).filter(Cita.paciente_id == paciente_id).all()
+    
+    def update_status(self, cita_id: int, nuevo_estado: CitaEstado) -> Cita:
+        cita = self.db.query(Cita).filter(Cita.id == cita_id).first()
+        if cita:
+            cita.estado = nuevo_estado
+            self.db.commit()
+            self.db.refresh(cita)
+        return cita
