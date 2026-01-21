@@ -54,7 +54,7 @@ app.include_router(admin_router, prefix="/api/v1/admin", tags=["Admin"])
 app.include_router(doctor_router, prefix="/api/v1/doctors", tags=["Doctors"])
 app.include_router(paciente_router, prefix="/api/v1/patients", tags=["Patients"])
 app.include_router(cita_router, prefix="/api/v1/appointments", tags=["Appointments"])
-app.include_router(auth_router,XHprefix="/api/v1/auth", tags=["Auth"])
+app.include_router(auth_router, prefix="/api/v1/auth", tags=["Auth"])
 
 def run_telegram_bot():
     token = os.getenv("TELEGRAM_TOKEN") 
