@@ -18,10 +18,45 @@ const router = useRouter()
 
 const loading = ref(false)
 
+const form = ref({
+  email: "",
+  password: "",
+})
+
+// data falsa placeholder para iniciar sesion
+
+const credentials = {
+  email: "admin@clinictech.com",
+  password: "admin123",
+}
+
 const submit = async () => {
   loading.value = true
 
-  router.push("/admin/")
+  // Simular tiempo de espera
+  await new Promise((resolve) => setTimeout(resolve, 1500))
+
+  if (
+    form.value.email !== credentials.email ||
+    form.value.password !== credentials.password
+  ) {
+    toast.error("Credenciales incorrectas", {
+      duration: 5000,
+      style: {
+        backgroundColor: "var(--destructive)",
+        color: "#fff",
+        border: "none",
+      },
+    })
+    loading.value = false
+    return
+  } else {
+    toast.success("Inicio de sesión exitoso", {
+      duration: 3000,
+    })
+
+    router.push("/admin/")
+  }
 }
 </script>
 
@@ -47,13 +82,23 @@ const submit = async () => {
             <!-- Email -->
             <Field>
               <FieldLabel for="email">Correo</FieldLabel>
-              <Input id="email" type="email" placeholder="correo@email.com" />
+              <Input
+                id="email"
+                type="email"
+                v-model="form.email"
+                placeholder="correo@email.com"
+              />
             </Field>
 
             <!-- Password -->
             <Field>
               <FieldLabel for="password">Contraseña</FieldLabel>
-              <Input id="password" type="password" placeholder="••••••••" />
+              <Input
+                id="password"
+                type="password"
+                v-model="form.password"
+                placeholder="••••••••"
+              />
             </Field>
           </FieldGroup>
 
