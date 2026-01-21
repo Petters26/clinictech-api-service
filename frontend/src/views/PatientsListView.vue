@@ -204,6 +204,7 @@ onMounted(fetchPatients)
       <table class="w-full text-sm">
         <thead class="bg-slate-50 text-slate-600">
           <tr>
+            <th class="px-4 py-3 text-left">ID</th>
             <th class="px-4 py-3 text-left">Nombre</th>
             <th class="px-4 py-3 text-left">Cédula</th>
             <th class="px-4 py-3 text-left">Teléfono</th>
@@ -217,6 +218,9 @@ onMounted(fetchPatients)
             :key="patient.id"
             class="border-t hover:bg-slate-50"
           >
+            <td class="px-4 py-3 font-mono text-slate-500">
+              {{ patient.id }}
+            </td>
             <td class="px-4 py-3 font-medium">
               {{ patient.nombre }}
             </td>
